@@ -51,12 +51,17 @@ A API foi desenvolvida originalmente na disciplina de Programação Server-Side 
 │   ├── smoke.js  average-load.js  stress.js
 │   ├── lib/                   #   setup, geração de dados e cenários compartilhados
 │   └── results/               #   resultados das execuções completas
-├── scripts/                   # atalhos em PowerShell
+├── scripts/                   # atalhos em PowerShell (.ps1) e em bash (.sh, Linux/macOS/Codespaces)
+├── .devcontainer/             # ambiente do GitHub Codespaces
+├── .github/workflows/         # demonstração no GitHub Actions
 ├── docs/                      # collection do Postman
 └── ApiClinica.slnx
 ```
 
 ## Configuração do ambiente
+
+> **Sem instalar nada:** o repositório abre pronto no GitHub Codespaces (só navegador e conta no GitHub), com .NET 10 e k6 já instalados, e tem um workflow do GitHub Actions que roda testes, cobertura e smoke com um clique. Passo a passo em [`docs/execucao-no-navegador.md`](docs/execucao-no-navegador.md).
+
 
 Pré-requisitos:
 
@@ -223,6 +228,8 @@ Terminal 2 — executa o teste desejado:
 ```
 
 Durante a execução, o dashboard do k6 fica disponível em `http://localhost:5665`. Ao final são gravados em `k6/results/` o resumo em JSON e o dashboard em HTML.
+
+Em Linux, macOS ou no Codespaces, use os equivalentes em bash: `bash scripts/api-carga.sh` e `bash scripts/carga.sh smoke` (estes gravam em `k6/results/ao-vivo/`, ignorada pelo git). A demonstração guiada do CRUD é `bash scripts/demo-crud.sh`.
 
 Sem os scripts (qualquer sistema operacional):
 

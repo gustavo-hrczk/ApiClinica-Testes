@@ -12,6 +12,8 @@ O enunciado permite apresentar resultados de execuções completas feitas previa
 
 **O texto de fala de cada slide está nas notas do apresentador do próprio deck.**
 
+**Demonstração ao vivo sem depender da máquina da sala:** [`execucao-no-navegador.md`](execucao-no-navegador.md) — CRUD, testes, cobertura e smoke pelo navegador (Codespaces, com GitHub Actions como plano B). O enunciado aceita resultados prévios só para os testes longos; o CRUD, os testes unitários e o smoke devem, de preferência, rodar ao vivo.
+
 ---
 
 ## Slides, tempo e quem fala
