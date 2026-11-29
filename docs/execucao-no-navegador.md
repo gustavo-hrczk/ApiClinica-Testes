@@ -9,7 +9,7 @@ São dois caminhos. Prepare os dois na véspera:
 | O que é | Um computador Linux na nuvem, com editor e terminal no navegador | Uma execução automática nos servidores do GitHub |
 | O que demonstra | CRUD ao vivo, testes, relatório de cobertura, smoke com dashboard | Testes, cobertura e smoke, com log e resumo |
 | Interação | Total: vocês digitam os comandos | Um clique em "Run workflow" e acompanham o log |
-| Tempo na hora | ~1 min para reabrir o Codespace já criado | ~3 min do clique ao resultado |
+| Tempo na hora | ~1 min para reabrir o Codespace já criado | ~1 a 2 min do clique ao resultado |
 
 > Os testes longos (average load, 5 min; stress, 6 min) continuam sendo apresentados pelas execuções completas registradas em `k6/results/`, como o enunciado permite. Se sobrar tempo, dá para rodá-los no Codespace, mas os números serão diferentes dos registrados, porque a máquina é outra.
 
@@ -118,9 +118,9 @@ Use se o Codespace não abrir ou demorar.
 3. Clique na execução que aparece. Há dois blocos rodando em paralelo:
    - **Testes unitários e cobertura** — abra o passo *Rodar os testes com cobertura* para mostrar os 172 testes passando;
    - **Smoke test (k6)** — abra o passo *Rodar o smoke test* para mostrar a saída do k6.
-4. Quando terminar (~3 min), a página da execução mostra um **resumo** com a tabela de cobertura e os thresholds do smoke. Em **Artifacts**, no fim da página, baixe `relatorio-de-cobertura` e abra o `index.html` para mostrar o relatório completo.
+4. Quando terminar (~1 a 2 min), a página da execução mostra um **resumo** com a tabela de cobertura e os thresholds do smoke. Em **Artifacts**, no fim da página, baixe `relatorio-de-cobertura` e abra o `index.html` para mostrar o relatório completo.
 
-Como o resultado aparece em ~3 minutos, a sugestão é **disparar no início da apresentação** e voltar à aba quando chegar a parte dos testes.
+Como o resultado leva 1 a 2 minutos, a sugestão é **disparar no início da apresentação** e voltar à aba quando chegar a parte dos testes.
 
 ---
 
