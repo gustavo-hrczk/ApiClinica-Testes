@@ -1,0 +1,101 @@
+# Demonstração pelo navegador, sem instalar nada: roda os testes unitários com cobertura
+# e o smoke test do k6 nos servidores do GitHub. Disparo manual: aba Actions >
+# "Demonstração" > Run workflow. Passo a passo em docs/execucao-no-navegador.md
+name: Demonstração
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/demonstracao.yml
+
+jobs:
+  testes-unitarios:
+    name: Testes unitários e cobertura
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restaurar dependências
+        run: |
+          dotnet restore
+          dotnet tool restore
+
+      - name: Rodar os testes com cobertura
+        run: >
+          dotnet test --no-restore
+          --settings tests/ApiClinica.Tests/coverlet.runsettings
+          --collect:"XPlat Code Coverage" --results-directory TestResults
+          --logger "console;verbosity=normal"
+
+      - name: Gerar o relatório de cobertura
+        run: >
+          dotnet reportgenerator "-reports:TestResults/*/coverage.cobertura.xml"
+          "-targetdir:coverage-report" "-reporttypes:Html;TextSummary;MarkdownSummaryGithub"
+
+      - name: Resumo da cobertura
+        run: |
+          cat coverage-report/Summary.txt
+          cat coverage-report/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar o relatório de cobertura
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-de-cobertura
+          path: coverage-report
+
+  smoke:
+    name: Smoke test (k6)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: 2.4.0
+
+      - name: Compilar a API
+        run: dotnet build -c Release src/ApiClinica
+
+      - name: Subir a API
+        run: |
+          nohup bash scripts/api-carga.sh > api.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -s -o /dev/null http://localhost:5052/api/pacientes && exit 0
+            sleep 2
+          done
+          cat api.log
+          exit 1
+
+      - name: Rodar o smoke test
+        run: |
+          set -o pipefail
+          bash scripts/carga.sh smoke 2>&1 | tee smoke.txt
+
+      - name: Resumo do smoke test
+        if: always()
+        run: |
+          {
+            echo '## Smoke test (k6)'
+            echo
+            echo '```'
+            sed -n '/THRESHOLDS/,$p' smoke.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publicar os resultados do smoke
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-do-smoke
+          path: |
+            smoke.txt
+            k6/results/ao-vivo

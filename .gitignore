@@ -33,3 +33,6 @@ Desktop.ini
 ## Testes: resultados brutos e relatorio de cobertura (gerados localmente)
 TestResults/
 coverage-report/
+
+## Execucoes ao vivo do k6 (scripts/carga.sh)
+k6/results/ao-vivo/

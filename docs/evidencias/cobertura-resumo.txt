@@ -1,0 +1,52 @@
+Summary
+  Generated on: 11/29/2026 - 17:37:11
+  Coverage date: 11/29/2026 - 17:37:10
+  Parser: Cobertura
+  Assemblies: 1
+  Classes: 30
+  Files: 29
+  Line coverage: 100%
+  Covered lines: 523
+  Uncovered lines: 0
+  Coverable lines: 523
+  Total lines: 1281
+  Branch coverage: 100% (168 of 168)
+  Covered branches: 168
+  Total branches: 168
+  Method coverage: 100% (138 of 138)
+  Full method coverage: 100% (138 of 138)
+  Covered methods: 138
+  Fully covered methods: 138
+  Total methods: 138
+
+ApiClinica                                      100%
+  ApiClinica.Controllers.AuthController         100%
+  ApiClinica.Controllers.ConsultasController    100%
+  ApiClinica.Controllers.MedicosController      100%
+  ApiClinica.Controllers.PacientesController    100%
+  ApiClinica.Data.AppDbContext                  100%
+  ApiClinica.DTOs.ConsultaCreateDTO             100%
+  ApiClinica.DTOs.ConsultaReadDTO               100%
+  ApiClinica.DTOs.ConsultaUpdateDTO             100%
+  ApiClinica.DTOs.LoginDTO                      100%
+  ApiClinica.DTOs.MedicoCreateDTO               100%
+  ApiClinica.DTOs.MedicoReadDTO                 100%
+  ApiClinica.DTOs.MedicoUpdateDTO               100%
+  ApiClinica.DTOs.PacienteCreateDTO             100%
+  ApiClinica.DTOs.PacienteReadDTO               100%
+  ApiClinica.DTOs.PacienteUpdateDTO             100%
+  ApiClinica.DTOs.RegisterDTO                   100%
+  ApiClinica.Mappers.ConsultaMapper             100%
+  ApiClinica.Mappers.MedicoMapper               100%
+  ApiClinica.Mappers.PacienteMapper             100%
+  ApiClinica.Models.Consulta                    100%
+  ApiClinica.Models.Medico                      100%
+  ApiClinica.Models.Paciente                    100%
+  ApiClinica.Models.Usuario                     100%
+  ApiClinica.Services.ConsultaService           100%
+  ApiClinica.Services.MedicoService             100%
+  ApiClinica.Services.PacienteService           100%
+  ApiClinica.Services.Resultado                 100%
+  ApiClinica.Services.Resultado<T>              100%
+  ApiClinica.Validators.ContatoValidator        100%
+  ApiClinica.Validators.CpfValidator            100%

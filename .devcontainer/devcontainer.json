@@ -1,0 +1,26 @@
+{
+  // Ambiente pronto para o GitHub Codespaces: .NET 10, k6 e as dependências do projeto.
+  // Só é preciso um navegador e uma conta no GitHub. Passo a passo em docs/execucao-no-navegador.md
+  "name": "ApiClinica — testes",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/dotnet:2": { "version": "10.0" }
+  },
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "bash .devcontainer/preparar.sh",
+  "forwardPorts": [5052, 5665, 8000],
+  "portsAttributes": {
+    "5052": { "label": "API", "onAutoForward": "silent" },
+    "5665": { "label": "Dashboard do k6", "onAutoForward": "notify" },
+    "8000": { "label": "Relatório de cobertura", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["humao.rest-client"],
+      "settings": {
+        "terminal.integrated.fontSize": 16,
+        "editor.fontSize": 16
+      }
+    }
+  }
+}

@@ -1,6 +1,67 @@
-@ApiClinica_HostAddress = http://localhost:5052
+# Demonstração do CRUD de pacientes.
+# No Codespaces / VS Code (extensão REST Client) ou no Visual Studio:
+# clique em "Send Request" acima de cada requisição, de cima para baixo.
+# A API precisa estar rodando: bash scripts/api-carga.sh
 
-GET {{ApiClinica_HostAddress}}/weatherforecast/
-Accept: application/json
+@base = http://localhost:5052
 
-###
+### 1. Sem token -> 401
+GET {{base}}/api/pacientes
+
+### 2a. Cadastrar o admin (na segunda vez devolve 400 "Usuário já existe"; tudo bem)
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{ "Login": "admin", "Senha": "admin123", "Perfil": "admin" }
+
+### 2b. Login -> 200 + token (usado automaticamente nas próximas requisições)
+# @name login
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "Login": "admin", "Senha": "admin123" }
+
+### 3. Create -> 201 + Location (a resposta não traz o CPF)
+# @name criar
+POST {{base}}/api/pacientes
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{ "Nome": "Ana Souza", "Email": "ana.souza@example.com", "Telefone": "(47) 98888-8888", "DataNasc": "1995-03-24", "Cpf": "529.982.247-25" }
+
+### 4. Read -> 200
+GET {{base}}/api/pacientes/{{criar.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 5. Mesmo CPF -> 409
+POST {{base}}/api/pacientes
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{ "Nome": "Outra Pessoa", "Email": "outra@example.com", "Telefone": "(47) 97777-7777", "DataNasc": "1990-01-01", "Cpf": "529.982.247-25" }
+
+### 6. CPF inválido -> 400
+POST {{base}}/api/pacientes
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{ "Nome": "Teste", "Email": "teste@example.com", "Telefone": "(47) 97777-7777", "DataNasc": "1990-01-01", "Cpf": "111.111.111-11" }
+
+### 7. Update parcial (só o nome) -> 200, demais campos intactos
+PATCH {{base}}/api/pacientes/{{criar.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{ "Nome": "Ana Souza Lima" }
+
+### 8. Listar -> 200 (nenhum item traz o CPF)
+GET {{base}}/api/pacientes
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 9. Delete -> 204
+DELETE {{base}}/api/pacientes/{{criar.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}
+
+### 10. Buscar de novo -> 404
+GET {{base}}/api/pacientes/{{criar.response.body.$.id}}
+Authorization: Bearer {{login.response.body.$.token}}

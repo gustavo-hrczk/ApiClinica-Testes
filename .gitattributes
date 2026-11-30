@@ -3,3 +3,6 @@
 
 # O banco e binario: impede que o Git normalize quebras de linha e corrompa o arquivo
 *.db binary
+
+# Scripts bash precisam de LF mesmo quando o repositório é clonado no Windows
+*.sh text eol=lf
