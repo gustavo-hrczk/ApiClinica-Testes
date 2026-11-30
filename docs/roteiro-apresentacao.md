@@ -12,7 +12,7 @@ O enunciado permite apresentar resultados de execuções completas feitas previa
 
 **O texto de fala de cada slide está nas notas do apresentador do próprio deck.**
 
-**Demonstração ao vivo sem depender da máquina da sala:** [`execucao-no-navegador.md`](execucao-no-navegador.md) — CRUD, testes, cobertura e smoke pelo navegador (Codespaces, com GitHub Actions como plano B). O enunciado aceita resultados prévios só para os testes longos; o CRUD, os testes unitários e o smoke devem, de preferência, rodar ao vivo.
+**Execução ao vivo durante a apresentação:** siga o "Roteiro ao vivo" de [`execucao-no-navegador.md`](execucao-no-navegador.md). Os três testes de carga são disparados antes do slide 1 no Codespace (`bash scripts/carga-completa.sh`, ~13 min) e os testes unitários no GitHub Actions; no slide 15, a comparação "Registrado × Ao vivo" aparece no terminal.
 
 ---
 

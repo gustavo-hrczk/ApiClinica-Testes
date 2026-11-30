@@ -229,7 +229,7 @@ Terminal 2 — executa o teste desejado:
 
 Durante a execução, o dashboard do k6 fica disponível em `http://localhost:5665`. Ao final são gravados em `k6/results/` o resumo em JSON e o dashboard em HTML.
 
-Em Linux, macOS ou no Codespaces, use os equivalentes em bash: `bash scripts/api-carga.sh` e `bash scripts/carga.sh smoke` (estes gravam em `k6/results/ao-vivo/`, ignorada pelo git). A demonstração guiada do CRUD é `bash scripts/demo-crud.sh`.
+Em Linux, macOS ou no Codespaces, use os equivalentes em bash: `bash scripts/api-carga.sh` e `bash scripts/carga.sh smoke` (estes gravam em `k6/results/ao-vivo/`, ignorada pelo git). A demonstração guiada do CRUD é `bash scripts/demo-crud.sh`. Para rodar os três testes em sequência (~13 min) e comparar com as execuções registradas: `bash scripts/carga-completa.sh` (ou só a comparação: `bash scripts/comparar.sh`).
 
 Sem os scripts (qualquer sistema operacional):
 

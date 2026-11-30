@@ -11,7 +11,53 @@ São dois caminhos. Prepare os dois na véspera:
 | Interação | Total: vocês digitam os comandos | Um clique em "Run workflow" e acompanham o log |
 | Tempo na hora | ~1 min para reabrir o Codespace já criado | ~1 a 2 min do clique ao resultado |
 
-> Os testes longos (average load, 5 min; stress, 6 min) continuam sendo apresentados pelas execuções completas registradas em `k6/results/`, como o enunciado permite. Se sobrar tempo, dá para rodá-los no Codespace, mas os números serão diferentes dos registrados, porque a máquina é outra.
+Os dois caminhos podem rodar **ao mesmo tempo**, e é isso que o roteiro ao vivo abaixo faz: os testes de carga no Codespace e os testes unitários no GitHub Actions, enquanto vocês apresentam os slides.
+
+---
+
+## Roteiro ao vivo — tudo rodando durante a apresentação
+
+A ideia: disparar tudo **antes do slide 1** e deixar rodando. Os testes de carga completos (smoke → average load → stress) levam cerca de 13 minutos e terminam antes da parte de resultados. Os testes unitários rodam no GitHub Actions, em outra máquina, para não disputar processador com o teste de carga. Disputar processador distorceria os números.
+
+### Um minuto antes de começar
+
+1. **Aba 1 — Codespace, terminal 1:** `bash scripts/api-carga.sh` (espere `Now listening on`).
+2. **Aba 1 — Codespace, terminal 2:** `bash scripts/carga-completa.sh` (dispara smoke, average load e stress em sequência e compara com os registrados no fim).
+3. **Aba 2 — GitHub Actions:** **Actions** → **Demonstração** → **Run workflow**. Fica pronto em 1 a 2 minutos.
+4. **Aba 3 — os slides.** Comece a apresentar.
+
+### Durante a apresentação
+
+Tempos aproximados, contados do slide 1 (numeração da versão de 22 slides):
+
+| Quando | Slide | O que acontece na execução | O que mostrar |
+| --- | --- | --- | --- |
+| 0:00 | 1 | Smoke começa | — |
+| ~0:50 | 2–4 | Average load começa (20 VUs, 5 min) | — |
+| ~3:30 | 5 — CRUD | Average load em andamento | **Codespace, terminal 3:** `bash scripts/demo-crud.sh` (os 10 passos, com Enter entre eles) |
+| ~5:00 | 6–7 | Actions já terminou | — |
+| ~6:20 | — | Stress começa (até 100 VUs, 6 min) | — |
+| ~7:00 | 8 — testes unitários | — | **Aba do Actions:** job *Testes unitários e cobertura* → passo *Rodar os testes com cobertura* (172 aprovados) |
+| ~8:00 | 9 — cobertura | — | **Aba do Actions:** resumo da execução, com a tabela de cobertura por classe |
+| ~11:00 | 12–13 — configuração e script | Stress no pico de 100 VUs ou começando a descer | **Dashboard ao vivo:** aba *PORTS* → porta 5665 (recarregue a aba). Mostre os VUs no topo e o tempo de resposta subindo |
+| ~13:00 | — | A sequência termina e imprime a comparação | — |
+| ~14:15 | 15 — comparativo | — | **Codespace, terminal 2:** a tabela "Registrado (23/11) × Ao vivo" de cada teste |
+
+Depois disso, sigam com os slides de resultados e análise, que usam as execuções registradas. Na abertura, digam: *"Os testes de carga estão rodando agora, ao vivo; no slide 15 comparamos com as execuções completas que registramos."*
+
+Se a apresentação atrasar, nada se perde: a comparação fica no terminal 2, e `bash scripts/comparar.sh` mostra de novo a qualquer momento.
+
+### Por que os números ao vivo não vão bater com os registrados
+
+O Codespace é outra máquina (Linux na nuvem, 2 ou 4 núcleos), diferente do notebook onde os resultados de 23/11 foram obtidos. Os valores absolutos mudam. O que deve se repetir é o **padrão**:
+
+- zero ou quase zero falhas e checks corretos nos três testes;
+- escrita bem mais lenta que leitura, já no average load;
+- o stress bem mais lento que o average load, e a recuperação quando a carga cai.
+
+### Máquina do Codespace
+
+Na criação, prefira a máquina de **4 núcleos**: **Code** → **Codespaces** → **⋯** → **New with options** → *Machine type: 4-core*. A API e o k6 rodam juntos e disputam processador; com 2 núcleos o stress tende a degradar mais cedo. A máquina de 4 núcleos consome a cota gratuita duas vezes mais rápido (30 horas por mês), o que ainda sobra.
 
 ---
 
