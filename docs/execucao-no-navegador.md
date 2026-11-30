@@ -49,11 +49,22 @@ Se a apresentação atrasar, nada se perde: a comparação fica no terminal 2, e
 
 ### Por que os números ao vivo não vão bater com os registrados
 
-O Codespace é outra máquina (Linux na nuvem, 2 ou 4 núcleos), diferente do notebook onde os resultados de 23/11 foram obtidos. Os valores absolutos mudam. O que deve se repetir é o **padrão**:
+O Codespace é outra máquina (Linux na nuvem, 2 ou 4 núcleos), diferente do notebook Windows onde os resultados de 23/11 foram obtidos. Os valores absolutos mudam, e **o stress provavelmente vai ser aprovado ao vivo**.
 
-- zero ou quase zero falhas e checks corretos nos três testes;
-- escrita bem mais lenta que leitura, já no average load;
-- o stress bem mais lento que o average load, e a recuperação quando a carga cai.
+Fizemos uma prévia completa numa máquina Linux de 4 núcleos, parecida com a do Codespace (30/11):
+
+| | Registrado (notebook, 23/11) | Prévia (Linux, 4 núcleos) |
+| --- | --- | --- |
+| Average — req/s | 53,6 | 59,3 |
+| Average — p95 leitura / escrita | 27 ms / 238 ms | 3 ms / 5 ms |
+| Stress — req/s | 117,6 | 237,2 |
+| Stress — p95 leitura / escrita | 347 ms / **2,34 s** | 5 ms / 152 ms |
+| Falhas HTTP | 0% nos três | 0% nos três |
+| Thresholds do stress | reprovado (p95 escrita) | todos aprovados |
+
+**O que se repetiu:** zero falhas e 100% dos checks; e a **escrita é o que mais piora quando a carga sobe**. Do average para o stress, o p95 de escrita cresceu 30 vezes (5 → 152 ms), enquanto o de leitura quase não mudou (3 → 5 ms).
+
+**Como explicar a diferença** (está nos cartões de estudo, tema "Execução ao vivo"): o SQLite grava uma vez por vez, então o limite de escritas por segundo depende de quanto tempo cada gravação leva no disco. No notebook Windows cada gravação era cara e a fila se formou perto de 75 usuários; no Linux da nuvem a gravação é muito mais rápida e, com 100 usuários, a fila mal começa. O gargalo é o mesmo; o ponto em que ele aparece depende da máquina. É a hipótese mais coerente com os dados; não fizemos profiling.
 
 ### Máquina do Codespace
 

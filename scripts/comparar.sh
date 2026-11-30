@@ -36,8 +36,7 @@ def linhas(m):
         ('p95 leitura', ms(d('http_req_duration{tipo:leitura}').get('p(95)'))),
         ('p95 escrita', ms(d('http_req_duration{tipo:escrita}').get('p(95)'))),
         ('Máximo', ms(d('http_req_duration').get('max'))),
-        ('Thresholds', 'todos aprovados' if not reprovados else 'reprovado: ' + '; '.join(reprovados)),
-    ]
+    ], ('todos aprovados' if not reprovados else 'reprovado em ' + '; '.join(reprovados))
 
 algum = False
 for chave, nome in TESTES:
@@ -46,12 +45,14 @@ for chave, nome in TESTES:
         continue
     algum = True
     reg = carregar(f'k6/results/{chave}-summary.json')
-    lv, lr = linhas(vivo), (linhas(reg) if reg else None)
+    (lv, tv), (lr, tr) = linhas(vivo), (linhas(reg) if reg else (None, '—'))
     print(f'\n=== {nome} ===')
-    print(f"{'Métrica':<17}{'Registrado (23/11)':<24}Ao vivo")
+    print(f"{'Métrica':<17}{'Registrado (23/11)':<22}Ao vivo")
     for i, (rotulo, valor) in enumerate(lv):
         r = lr[i][1] if lr else '—'
-        print(f'{rotulo:<17}{r:<24}{valor}')
+        print(f'{rotulo:<17}{r:<22}{valor}')
+    print(f'Thresholds registrado: {tr}')
+    print(f'Thresholds ao vivo:    {tv}')
 
 if not algum:
     print('Nenhuma execucao ao vivo encontrada em k6/results/ao-vivo/.')
