@@ -18,31 +18,32 @@ O enunciado permite apresentar resultados de execuções completas feitas previa
 
 ## Slides, tempo e quem fala
 
-| #  | Slide                                   | Tempo | Acumulado | Sugestão |
-| -- | --------------------------------------- | ----- | --------- | -------- |
-| 1  | Capa                                    | 0:30  | 0:30      | A        |
-| 2  | Cenário                                 | 1:00  | 1:30      | A        |
-| 3  | Arquitetura em camadas                  | 1:00  | 2:30      | A        |
-| 4  | Endpoints RESTful e códigos             | 1:00  | 3:30      | A        |
-| 5  | O CRUD funcionando (requisições reais)  | 1:30  | 5:00      | B        |
-| 6  | Objetivos dos testes                    | 0:45  | 5:45      | B        |
-| 7  | Estratégia por camada                   | 1:30  | 7:15      | B        |
-| 8  | 172 testes, 100% das linhas             | 0:45  | 8:00      | C        |
-| 9  | Relatório de cobertura e exclusões      | 1:00  | 9:00      | C        |
-| 10 | Jornada da recepcionista (cenário k6)   | 1:00  | 10:00     | C        |
-| 11 | Decisões de projeto dos scripts         | 1:00  | 11:00     | D        |
-| 12 | Configuração e critérios de aceitação   | 1:00  | 12:00     | D        |
-| 13 | Justificativas                          | 1:15  | 13:15     | D        |
-| 14 | Comparativo dos três testes             | 1:00  | 14:15     | E        |
-| 15 | p95 em relação ao limite                | 1:00  | 15:15     | E        |
-| 16 | Dashboard do average load               | 0:45  | 16:00     | E        |
-| 17 | Dashboard do stress                     | 1:00  | 17:00     | E        |
-| 18 | 4× usuários, 2,2× vazão                 | 0:45  | 17:45     | E        |
-| 19 | Gargalos                                | 1:15  | 19:00     | A        |
-| 20 | Melhorias e ressalvas                   | 1:00  | 20:00     | A        |
-| 21 | Conclusão e perguntas                   | 0:30  | 20:30     | A        |
+| #  | Slide                                     | Tempo | Acumulado | Sugestão |
+| -- | ----------------------------------------- | ----- | --------- | -------- |
+| 1  | Capa                                      | 0:30  | 0:30     | A        |
+| 2  | Cenário                                   | 1:00  | 1:30     | A        |
+| 3  | Arquitetura em camadas                    | 1:00  | 2:30     | A        |
+| 4  | Endpoints RESTful e códigos               | 1:00  | 3:30     | A        |
+| 5  | O CRUD funcionando (demonstração)         | 1:30  | 5:00     | B        |
+| 6  | Objetivos dos testes                      | 0:45  | 5:45     | B        |
+| 7  | Estratégia por camada                     | 1:30  | 7:15     | B        |
+| 8  | 172 testes, 100% das linhas               | 0:45  | 8:00     | C        |
+| 9  | Relatório de cobertura e exclusões        | 1:00  | 9:00     | C        |
+| 10 | Jornada da recepcionista (cenário k6)     | 1:00  | 10:00     | C        |
+| 11 | Decisões de projeto dos scripts           | 1:00  | 11:00     | D        |
+| 12 | Configuração e critérios de aceitação     | 1:00  | 12:00     | D        |
+| 13 | Script do k6: stages, thresholds e checks | 1:00  | 13:00     | D        |
+| 14 | Justificativas                            | 1:15  | 14:15     | D        |
+| 15 | Comparativo dos três testes               | 1:00  | 15:15     | E        |
+| 16 | p95 em relação ao limite                  | 1:00  | 16:15     | E        |
+| 17 | Dashboard do average load                 | 0:45  | 17:00     | E        |
+| 18 | Dashboard do stress                       | 1:00  | 18:00     | E        |
+| 19 | 4× usuários, 2,2× vazão                   | 0:45  | 18:45     | E        |
+| 20 | Gargalos                                  | 1:15  | 20:00     | A        |
+| 21 | Melhorias e ressalvas                     | 1:00  | 21:00     | A        |
+| 22 | Conclusão e perguntas                     | 0:30  | 21:30     | A        |
 
-A soma passa de 18 min se cada slide usar o tempo cheio. **Para caber em 18:** encurte os slides 3, 4 e 11 para 30 s cada e junte 16 e 17 em 1 min. Ensaiem com cronômetro.
+A soma passa de 20 min se cada slide usar o tempo cheio. **Para caber em 18–19:** encurte os slides 3, 4 e 11 para 30 s cada e junte os dois dashboards (17 e 18) em 1 min. Ensaiem com cronômetro.
 
 ---
 
